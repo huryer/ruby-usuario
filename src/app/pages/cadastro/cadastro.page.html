@@ -1,0 +1,162 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Increva-se</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-slides pager="true" #slide>
+    <ion-slide>
+      <ion-grid class="ion-padding">
+        <ion-row class="ion-justify-content-evenly">
+          <ion-col size-md="8" size-sm="8" size-lg="8">
+              <h4>Primeiro, crie suas credenciais</h4>
+          </ion-col>
+        </ion-row>
+        <ion-row class="ion-justify-content-evenly">
+          <ion-col size-md="10" size-sm="10" size-lg="8">
+            <ion-card>
+            <form action="post">
+              <ion-list>
+                <ion-item class="ion-margin">
+                  <ion-label position="floating">Nome</ion-label>
+                  <ion-input type='text' autofocus="true" required="true"></ion-input>
+                </ion-item>
+                <ion-item class="ion-margin">
+                  <ion-label position="floating">Email</ion-label>
+                  <ion-input type='text' required="true" pattern="[A-Za-z0-9]+@[A-Za-z0-9]\.[A-Za-z](\.[A-Za-z])?"></ion-input>
+                </ion-item>
+                <ion-item class="ion-margin">
+                  <ion-label position="floating">Senha</ion-label>
+                  <ion-input type='password' required="true"></ion-input>
+                </ion-item>
+                <ion-item class="ion-margin">
+                  <ion-label position="floating">Confirmar Senha</ion-label>
+                  <ion-input type='password' required="true"></ion-input>
+                </ion-item>
+              </ion-list>
+            </form>
+            </ion-card>
+            <ion-button color="success" style="float: right;" (click)="next()">Próximo<ion-icon name="arrow-round-forward"></ion-icon></ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-slide>
+    <ion-slide>
+      <ion-grid class="ion-padding">
+        <ion-row class="ion-justify-content-evenly">
+          <ion-col size-md="8" size-sm="8" size-lg="8">
+            <h4>Agora, insira algumas informações pessoais</h4>
+          </ion-col>
+        </ion-row>
+        <ion-row class="ion-justify-content-center">
+          <ion-col size-md="6" size-sm="6" size-lg="6">
+            <ion-card>
+            <ion-list>
+              <ion-item class="ion-margin">
+                <ion-label position="floating">Data de Nascimento</ion-label>
+                <ion-datetime displayFormat="DD/MM/YYYY" (max)="getMaxDate()"></ion-datetime>
+              </ion-item>
+              <ion-item class="ion-margin">
+                <ion-list lines="none">
+                  <ion-list-header>
+                    <ion-label>Sexo</ion-label>
+                  </ion-list-header>
+                  <ion-radio-group>
+                    <ion-item>
+                      Masculino
+                      <ion-radio slot="start" value="masculino"></ion-radio>
+                    </ion-item>
+                    <ion-item>
+                      Feminino
+                      <ion-radio slot="start" value="feminino" color="tertiary"></ion-radio>
+                    </ion-item>
+                    <ion-item>
+                      Outro
+                      <ion-radio slot="start" value="outro" color="success"></ion-radio>
+                    </ion-item>
+                    <ion-item>
+                      Prefiro não informar
+                      <ion-radio slot="start" value="pni" color="medium"></ion-radio>
+                    </ion-item>
+                  </ion-radio-group>
+                </ion-list>
+              </ion-item>
+            </ion-list>
+            </ion-card>
+            <ion-button color="primary" style="float: left;" (click)="prev()"><ion-icon name="arrow-round-back"></ion-icon>Anterior</ion-button>
+            <ion-button color="success" style="float: right;" (click)="next()">Próximo<ion-icon name="arrow-round-forward"></ion-icon></ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-slide>
+    <ion-slide>
+      <ion-grid class="ion-padding">
+        <ion-row class="ion-justify-content-center">
+          <ion-col size-md="8" size-sm="8" size-lg="8">
+            <h4>Por último, complete seu perfil</h4>
+          </ion-col>
+        </ion-row>
+        <ion-row class="ion-justify-content-center">
+          <ion-col size-md="6" size-sm="6" size-lg="6">
+            <ion-card>
+            <ion-list>
+              <ion-item class="ion-margin">
+                <ion-label position="floating">Busque um assunto de seu interesse</ion-label>
+                <ion-input type='text' autofocus="true" (ionChange)="filterChips()" [(ngModel)]="filterChipsValue"></ion-input>
+              </ion-item>
+              <div #chipsDiv>
+                <ion-chip *ngFor="let chip of chipOpts; let i = index" [color]="chip.color" (click)="add(i)">
+                  <ion-label>{{ chip.tag }}</ion-label>
+                  <ion-icon [name]="chip.icon" (click)="add(i)"></ion-icon>
+                </ion-chip>
+                <!-- <ion-chip color="success">
+                  <ion-label>Tecnologia</ion-label>
+                  <ion-icon name="add-circle"></ion-icon>
+                </ion-chip>
+                <ion-chip color="danger">
+                  <ion-label>Moda</ion-label>
+                  <ion-icon name="add-circle"></ion-icon>
+                </ion-chip>
+                <ion-chip color="tertiary">
+                  <ion-label>Infantil</ion-label>
+                  <ion-icon name="add-circle"></ion-icon>
+                </ion-chip>
+                <ion-chip color="secondary">
+                  <ion-label>Comida</ion-label>
+                  <ion-icon name="add-circle"></ion-icon>
+                </ion-chip>
+                <ion-chip color="primary">
+                  <ion-label>Livros</ion-label>
+                  <ion-icon name="add-circle"></ion-icon>
+                </ion-chip> -->
+              </div>
+            <hr color='#888' class="ion-margin"/>
+              <div #selectedsDiv>
+                <ion-chip *ngFor="let chip of selChips; let i = index" [color]="chip.color" (click)="remove(i)">
+                  <ion-label>{{ chip.tag }}</ion-label>
+                  <ion-icon [name]="chip.icon" (click)="remove(i)"></ion-icon>
+                </ion-chip>
+                <!-- <ion-chip color="tertiary">
+                  <ion-label>Calçados</ion-label>
+                  <ion-icon name="close-circle"></ion-icon>
+                </ion-chip>
+                <ion-chip color="secondary">
+                  <ion-label>Viagem</ion-label>
+                  <ion-icon name="close-circle"></ion-icon>
+                </ion-chip>
+                <ion-chip color="success">
+                  <ion-label>Veículos</ion-label>
+                  <ion-icon name="close-circle"></ion-icon>
+                </ion-chip> -->
+              </div>
+            </ion-list>
+            </ion-card>
+            <ion-button color="primary" style="float: left;" (click)="prev()"><ion-icon name="arrow-round-back"></ion-icon>Anterior</ion-button>
+            <ion-button color="success" style="float: right;" (click)="cadastrarFinal()">Finalizar<ion-icon name="checkmark"></ion-icon></ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-slide>
+  </ion-slides>
+</ion-content>
