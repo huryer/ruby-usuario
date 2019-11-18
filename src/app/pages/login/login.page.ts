@@ -33,7 +33,7 @@ export class LoginPage implements OnInit {
   get email() { return this.loginFormGroup.get('email'); }
   get senha() { return this.loginFormGroup.get('senha'); }
 
-  async presentAlert() {
+  async presentAlert() { // to do
     const alert = await this.alertCtrl.create({
       header: 'Erro',
       message: 'Alo teste!!!!!!!!!!!!',
@@ -49,7 +49,7 @@ export class LoginPage implements OnInit {
   signIn() {
   }
 
-  _loginFormGroup(){
+  _loginFormGroup() {
     return this.loginFormGroup;
   }
 
