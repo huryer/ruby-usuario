@@ -5,21 +5,22 @@
 <ion-content>
   <ion-grid>
     <ion-row>
-      <ion-col size-md=6 offset-md=3>
+      <ion-col size-md=6 offset-md=3 size-lg=4 offset-lg=4>
         <ion-card>
-            <img src="https://cdn-images-1.medium.com/max/1200/1*9hd_8qR0CMZ8L0pVbFLjDw.png" />
+          <form [formGroup]="_loginFormGroup()" (ngSubmit)="signIn()">
+            <img src="../../../assets/icon/rubyicn.png" />
             <ion-card-content>
               <ion-item>
                 <ion-label>
                   <ion-icon name="mail"></ion-icon>
                 </ion-label>
-                <ion-input type="text" placeholder="Email"></ion-input>
+                <ion-input type="text" placeholder="Email" formControlName="email" pattern="[a-zA-Z0-9.]+@[a-zA-Z0-9]+\.[a-zA-Z]+(\.[a-zA-Z]+)?"></ion-input>
               </ion-item>
               <ion-item>
                 <ion-label>
                   <ion-icon name="lock"></ion-icon>
                 </ion-label>
-                <ion-input type="password" placeholder=" Senha">
+                <ion-input type="password" placeholder=" Senha" formControlName="senha">
                 </ion-input>
               </ion-item>
 
@@ -34,6 +35,7 @@
                 </ion-col>
               </ion-row>
             </ion-grid>
+          </form>
         </ion-card>
       </ion-col>
     </ion-row>

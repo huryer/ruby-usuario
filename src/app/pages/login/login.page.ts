@@ -1,21 +1,56 @@
 import { Component, OnInit } from '@angular/core';
 
-import { Router } from '@angular/router';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+
+import { DatePipe } from '@angular/common';
+import { NavController, AlertController } from '@ionic/angular';
+
+import { AngularFireAuth } from '@angular/fire/auth';
+
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.page.html',
   styleUrls: ['./login.page.scss'],
+  providers: [DatePipe]
 })
+
 export class LoginPage implements OnInit {
 
-  constructor(private router: Router) { }
+  private loginFormGroup: FormGroup;
+
+  constructor(private navCtrl: NavController,
+              private alertCtrl: AlertController,
+              private afAuth: AngularFireAuth) { }
 
   ngOnInit() {
+    this.loginFormGroup = new FormGroup({
+      email: new FormControl('', [Validators.required]),
+      senha: new FormControl('', [Validators.required])
+    });
+  }
+
+  get email() { return this.loginFormGroup.get('email'); }
+  get senha() { return this.loginFormGroup.get('senha'); }
+
+  async presentAlert() {
+    const alert = await this.alertCtrl.create({
+      header: 'Erro',
+      message: 'Alo teste!!!!!!!!!!!!',
+      buttons: ['OK']
+    });
+    await alert.present();
   }
 
   signUp() {
-    this.router.navigate(['cadastro']);
+    this.navCtrl.navigateForward('/cadastro');
+  }
+
+  signIn() {
+  }
+
+  _loginFormGroup(){
+    return this.loginFormGroup;
   }
 
 }

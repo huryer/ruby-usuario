@@ -13,6 +13,7 @@ import { Tag } from '../../classes/tag';
   styleUrls: ['./cadastro.page.scss'],
   providers: [DatePipe],
 })
+
 export class CadastroPage implements OnInit {
   constructor(private datePipe: DatePipe) { }
 

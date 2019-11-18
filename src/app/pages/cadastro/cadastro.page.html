@@ -105,7 +105,7 @@
                 <ion-label position="floating">Busque um assunto de seu interesse</ion-label>
                 <ion-input type='text' autofocus="true" (ionChange)="filterChips()" [(ngModel)]="filterChipsValue"></ion-input>
               </ion-item>
-              <div #chipsDiv>
+              <div #chipsDiv class="ion-margin">
                 <ion-chip *ngFor="let chip of chipOpts; let i = index" [color]="chip.color" (click)="add(i)">
                   <ion-label>{{ chip.tag }}</ion-label>
                   <ion-icon [name]="chip.icon" (click)="add(i)"></ion-icon>
@@ -131,8 +131,7 @@
                   <ion-icon name="add-circle"></ion-icon>
                 </ion-chip> -->
               </div>
-            <hr color='#888' class="ion-margin"/>
-              <div #selectedsDiv>
+              <div #selectedsDiv style='border-top: 1px solid rgb(163, 163, 163); padding-top: 5px;' class="ion-margin">
                 <ion-chip *ngFor="let chip of selChips; let i = index" [color]="chip.color" (click)="remove(i)">
                   <ion-label>{{ chip.tag }}</ion-label>
                   <ion-icon [name]="chip.icon" (click)="remove(i)"></ion-icon>
