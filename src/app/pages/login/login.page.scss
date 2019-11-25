@@ -1,14 +1,31 @@
-ion-content > ion-grid {
+ion-content > div.BgImg {
     background-image: url('../../../assets/rubybg.png');
     background-repeat: no-repeat;
-    background-size:cover;
+    background-size: cover;
     background-color: transparent;
+    height: 100%;
+}
+
+.pelicula {
+    background-color: #00000044;
+    height: 100%;
 }
 
 ion-card.fixedCard {
-    box-shadow: 0 10px 10px 10px rgba(0,0,0,.2),0 2px 2px 0 rgba(0,0,0,.14),0 1px 5px 0 rgba(0,0,0,.12);
+    box-shadow: 0 10px 10px 10px rgba(0,0,0,.2),0 2px 2px 0 rgba(0,0,0,.14),0 1px 5px 0 rgba(0,0,0,.25);
+    background-color: #ff999955;
 }
 
-ion-item input.fixedInput div {
-    background-color: #ffffffb3;
+.go-to-register {
+    text-align: center;
+    color: white;
+}
+
+p.go-to-register > b > a {
+    color: white;
+}
+
+ion-item {
+    --ion-background-color: transparent;
+    --border-color: #ffffff;
 }

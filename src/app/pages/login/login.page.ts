@@ -6,6 +6,7 @@ import { DatePipe } from '@angular/common';
 import { NavController, AlertController } from '@ionic/angular';
 
 import { AngularFireAuth } from '@angular/fire/auth';
+import { AuthenticationService } from '../../services/authentication.service';
 
 
 @Component({
@@ -21,7 +22,8 @@ export class LoginPage implements OnInit {
 
   constructor(private navCtrl: NavController,
               private alertCtrl: AlertController,
-              private afAuth: AngularFireAuth) { }
+              private afAuth: AngularFireAuth,
+              private authenticator: AuthenticationService) { }
 
   ngOnInit() {
     this.loginFormGroup = new FormGroup({
@@ -46,7 +48,14 @@ export class LoginPage implements OnInit {
     this.navCtrl.navigateForward('/cadastro');
   }
 
-  signIn() {
+  signIn(value) {
+    this.authenticator.loginUser(value)
+    .then(res => {
+      console.log(res);
+      this.navCtrl.navigateForward(`home/:1`);
+    }, err => {
+      // todo alert
+    });
   }
 
   _loginFormGroup() {

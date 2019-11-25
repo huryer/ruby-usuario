@@ -3,7 +3,17 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  FIREBASE_CONFIG: {
+    apiKey: 'AIzaSyB8Ej3ztUw7wc74eKPwZti88cIGwDJT35c',
+    authDomain: 'ruby-usuario.firebaseapp.com',
+    databaseURL: 'https://ruby-usuario.firebaseio.com',
+    projectId: 'ruby-usuario',
+    storageBucket: 'ruby-usuario.appspot.com',
+    messagingSenderId: '170705161328',
+    appId: '1:170705161328:web:39c537a25e995b34a7b8b5',
+    measurementId: 'G-H0149GP6V9'
+  }
 };
 
 /*
